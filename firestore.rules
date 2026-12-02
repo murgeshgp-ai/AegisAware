@@ -1,0 +1,186 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Platform: AegisAware Academic Cybersecurity Awareness Platform
+    // Mode: Production (Default-Deny)
+    //
+    // Collection: users
+    // Document ID: {userId} (must match Firebase Auth request.auth.uid)
+    // Fields:
+    //   - uid: string (required, immutable, must equal userId)
+    //   - email: string (required, immutable, valid email format, <= 254 chars,
+    //                    must match request.auth.token.email when present)
+    //   - displayName: string (required, 1..80 chars)
+    //   - organization: string (required, 0..120 chars)
+    //   - role: string (required, enum: 'student' | 'researcher' | 'educator' | 'community_member')
+    //   - createdAt: timestamp (required, immutable)
+    //   - updatedAt: timestamp (required)
+    //
+    // Per-User Subcollections (Backend-Authoritative via Firebase Admin SDK):
+    //   - users/{userId}/urlScans/{scanId}
+    //   - users/{userId}/simulationAttempts/{attemptId}
+    //   - users/{userId}/apkAnalyses/{analysisId}
+    //   - users/{userId}/quizAttempts/{attemptId}
+    // Access: Owner-only read; all client-side writes denied (written exclusively
+    //         by the Express backend using the Firebase Admin SDK).
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request comes from an authenticated Firebase Auth user
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the target userId path
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Ensure the incoming document contains ONLY allowed fields (prevents schema pollution)
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Ensure the incoming document contains ALL required fields
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate string type and inclusive length bounds (prevents 1MB DoS payloads)
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+             request.resource.data[field].size() >= minLen &&
+             request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate email format and RFC 5321 maximum length
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() >= 3 &&
+             email.size() <= 254 &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Enforce that email matches the verified Firebase Auth token email when present
+    function matchesAuthEmail(email) {
+      return !('email' in request.auth.token) ||
+             request.auth.token.email == null ||
+             email == request.auth.token.email;
+    }
+
+    // Ensure specified immutable fields are untouched during an update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    // Validate full user profile schema on BOTH create and update
+    function isValidUserProfile(userId) {
+      let allowedFields = [
+        'uid',
+        'email',
+        'displayName',
+        'organization',
+        'role',
+        'createdAt',
+        'updatedAt'
+      ];
+      let allowedRoles = [
+        'student',
+        'researcher',
+        'educator',
+        'community_member'
+      ];
+      let data = request.resource.data;
+
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             data.uid is string &&
+             data.uid == userId &&
+             isValidEmail(data.email) &&
+             matchesAuthEmail(data.email) &&
+             validStringLength('displayName', 1, 80) &&
+             validStringLength('organization', 0, 120) &&
+             data.role is string &&
+             data.role in allowedRoles &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
+    }
+
+    // Enforce immutability of identity and creation metadata on profile update
+    function isUserProfileUpdateAllowed() {
+      let mutableFields = ['displayName', 'organization', 'role', 'updatedAt'];
+      let immutableFields = ['uid', 'email', 'createdAt'];
+
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(mutableFields) &&
+             areImmutableFieldsUnchanged(immutableFields) &&
+             request.resource.data.uid == resource.data.uid &&
+             request.resource.data.email == resource.data.email &&
+             request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    // ===============================================================
+    // Default Deny Rule
+    // ===============================================================
+
+    // Explicitly deny all reads and writes unless matched by a specific rule below
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // User Profiles & Module Subcollections
+    // ===============================================================
+
+    match /users/{userId} {
+      // Strictly isolate PII (email, profile metadata) to the authenticated owner
+      allow read: if isOwner(userId);
+
+      // Owner may create and update their own validated profile document
+      allow create: if isOwner(userId) && isValidUserProfile(userId);
+      allow update: if isOwner(userId) &&
+                       isValidUserProfile(userId) &&
+                       isUserProfileUpdateAllowed();
+
+      // Prevent client-side deletion of user profile records
+      allow delete: if false;
+
+      // Phishing & URL Lab scan results (written by Express Admin SDK)
+      match /urlScans/{scanId} {
+        allow read: if isOwner(userId);
+        allow write: if false;
+      }
+
+      // Digital Arrest simulation attempts (written by Express Admin SDK)
+      match /simulationAttempts/{attemptId} {
+        allow read: if isOwner(userId);
+        allow write: if false;
+      }
+
+      // APK Security Analysis static reports (written by Express Admin SDK)
+      match /apkAnalyses/{analysisId} {
+        allow read: if isOwner(userId);
+        allow write: if false;
+      }
+
+      // Learning & Quizzes attempt records (written by Express Admin SDK)
+      match /quizAttempts/{attemptId} {
+        allow read: if isOwner(userId);
+        allow write: if false;
+      }
+    }
+  }
+}
