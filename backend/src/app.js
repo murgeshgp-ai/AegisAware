@@ -10,10 +10,26 @@ import urlAnalysisRoutes from './routes/urlAnalysisRoutes.js';
 
 const app = express();
 
+// Trust first reverse-proxy hop (required on Render / PaaS for accurate rate-limit IP handling)
+app.set('trust proxy', 1);
+
 app.use(helmet());
 app.use(
   cors({
-    origin: env.CORS_ORIGIN,
+    origin(origin, callback) {
+      // Allow non-browser health checks / server-to-server requests with no Origin header
+      if (!origin) {
+        return callback(null, true);
+      }
+      const normalized = origin.replace(/\/+$/, '');
+      if (env.ALLOWED_CORS_ORIGINS.includes(normalized)) {
+        return callback(null, true);
+      }
+      const err = new Error('Origin not allowed by CORS policy.');
+      err.statusCode = 403;
+      err.code = 'CORS_FORBIDDEN';
+      return callback(err);
+    },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   }),
