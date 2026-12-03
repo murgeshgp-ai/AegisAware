@@ -23,9 +23,9 @@ export function TopHeader({ pageTitle, pageSubtitle, onOpenMenu }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <StatusBadge tone="active" className="hidden sm:inline-flex">
-            <ShieldCheck className="h-3.5 w-3.5" />
+        <div className="hidden shrink-0 items-center gap-2.5 sm:flex">
+          <StatusBadge tone="active" className="whitespace-nowrap">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
             {PLATFORM_INFO.phaseLabel}
           </StatusBadge>
         </div>

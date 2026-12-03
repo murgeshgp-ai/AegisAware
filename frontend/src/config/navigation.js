@@ -1,7 +1,7 @@
 export const PLATFORM_INFO = {
   name: 'AegisAware',
-  subtitle: 'Academic Threat Awareness & Triage Lab',
-  phaseLabel: 'Phase 3 · Phishing Lab',
+  subtitle: 'Cybersecurity Threat Detection & Analysis Lab',
+  phaseLabel: 'Phases 1–5 · All Modules Active',
 };
 
 export const NAV_ITEMS = [
@@ -23,7 +23,7 @@ export const NAV_ITEMS = [
     phase: 'Phase 3',
     summary: 'Multi-signal URL parsing, redirect inspection, domain age/DNS checks, and Gemini phishing reasoning.',
     plannedCapabilities: [
-      'Server-side URL normalization, punycode/IDN homograph checks, and DNS/WHOIS metadata lookup',
+      'Server-side URL normalization, punycode/IDN homograph checks, and DNS lookup',
       'Safe non-interactive HTTP header & redirect-chain inspection (no headless execution of untrusted scripts)',
       'Gemini API contextual explanation of social engineering lures and brand impersonation cues',
       'Strict evidence-gated verdicts: never marks a URL safe without verified multi-source corroboration',
@@ -34,22 +34,23 @@ export const NAV_ITEMS = [
     ],
   },
   {
-    id: 'digital-arrest',
-    label: 'Digital Arrest Scams',
-    path: '/digital-arrest',
+    id: 'social-engineering',
+    label: 'Social Engineering & Scam Analysis',
+    path: '/social-engineering',
     icon: 'ShieldAlert',
-    status: 'planned',
+    status: 'active',
     phase: 'Phase 4',
-    summary: 'Interactive call/video coercion simulations, red-flag identification, and emergency verification scripts.',
+    summary:
+      'Threat analysis and interactive scenarios covering digital arrest scams, fake authority impersonation, banking and financial fraud messages, OTP theft attempts, suspicious WhatsApp and phishing messages, and social engineering tactics.',
     plannedCapabilities: [
-      'Branching interactive scenarios modeled on real law-enforcement impersonation tactics',
-      'Real-time decision feedback highlighting urgency, secrecy, and coerced transfer red flags',
-      'Gemini-assisted scenario debriefing tailored to user choices',
-      'Official reporting & verification reference directory (Cybercrime Helpline 1930 / portal checklists)',
+      'Interactive scenario analysis for digital arrest scams and fake law-enforcement or regulatory authority impersonation',
+      'Red-flag breakdown for banking/financial fraud alerts, KYC lures, and OTP theft attempts',
+      'Structured social engineering tactic analysis for suspicious WhatsApp messages and phishing texts',
+      'Gemini-assisted contextual debriefing and official reporting verification checklists (e.g., Cybercrime Helpline 1930)',
     ],
     securityControls: [
       'Structured prompt guardrails preventing generation of actionable scam scripts for misuse',
-      'User scenario progress persisted per authenticated session in Firestore',
+      'Analysis records and scenario outcomes persisted per authenticated user UID in Firestore',
     ],
   },
   {
@@ -57,7 +58,7 @@ export const NAV_ITEMS = [
     label: 'APK Security Analysis',
     path: '/apk-analysis',
     icon: 'FileSearch',
-    status: 'planned',
+    status: 'active',
     phase: 'Phase 5',
     summary: 'Static Android package inspection (manifest, permissions, hashes, certificates) without executing binaries.',
     plannedCapabilities: [
@@ -72,33 +73,16 @@ export const NAV_ITEMS = [
     ],
   },
   {
-    id: 'learning',
-    label: 'Learning & Quizzes',
-    path: '/learning',
-    icon: 'GraduationCap',
-    status: 'planned',
-    phase: 'Phase 6',
-    summary: 'Structured cybersecurity awareness modules, diagnostic quizzes, and knowledge retention tracking.',
-    plannedCapabilities: [
-      'Topic-by-topic curriculum covering Phishing, Digital Arrest Coercion, and Mobile Malware Hygiene',
-      'Scenario-based multiple-choice quizzes with immediate technical rationales',
-      'Firestore-backed completion progress and score history per learner',
-    ],
-    securityControls: [
-      'Server-validated quiz scoring and strict Firestore per-user read/write rules',
-    ],
-  },
-  {
     id: 'profile',
     label: 'Profile & Account',
     path: '/profile',
     icon: 'UserCheck',
     status: 'active',
     phase: 'Phase 2',
-    summary: 'Firebase Authentication, personal scan/quiz history, and privacy-respecting account controls.',
+    summary: 'Firebase Authentication, personal scan and analysis history, and privacy-respecting account controls.',
     plannedCapabilities: [
-      'Email/password and OAuth sign-in powered by Firebase Authentication',
-      'Personal history of saved URL assessments, simulation completions, and quiz scores',
+      'Email/password authentication powered by Firebase Authentication',
+      'Personal history of saved URL assessments and threat analyses',
       'Role-aware academic community profile settings',
     ],
     securityControls: [

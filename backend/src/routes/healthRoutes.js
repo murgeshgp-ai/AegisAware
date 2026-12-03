@@ -9,7 +9,7 @@ router.get('/health', (req, res) => {
   res.json({
     status: 'ok',
     service: 'aegisaware-backend',
-    phase: 3,
+    phase: 5,
     firebaseAdminConfigured: adminState.initialized,
     geminiConfigured: isGeminiConfigured(),
   });

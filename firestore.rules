@@ -27,6 +27,7 @@ service cloud.firestore {
     //   - users/{userId}/simulationAttempts/{attemptId}
     //   - users/{userId}/apkAnalyses/{analysisId}
     //   - users/{userId}/quizAttempts/{attemptId}
+    //   - users/{userId}/socialEngineeringAnalyses/{analysisId}
     // Access: Owner-only read; all client-side writes denied (written exclusively
     //         by the Express backend using the Firebase Admin SDK).
     //
@@ -178,6 +179,12 @@ service cloud.firestore {
 
       // Learning & Quizzes attempt records (written by Express Admin SDK)
       match /quizAttempts/{attemptId} {
+        allow read: if isOwner(userId);
+        allow write: if false;
+      }
+
+      // Social Engineering & Fraud Message Analyzer reports (written by Express Admin SDK)
+      match /socialEngineeringAnalyses/{analysisId} {
         allow read: if isOwner(userId);
         allow write: if false;
       }

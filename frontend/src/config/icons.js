@@ -1,7 +1,6 @@
 import {
   FileSearch,
   GlobeLock,
-  GraduationCap,
   LayoutDashboard,
   ShieldAlert,
   UserCheck,
@@ -12,6 +11,5 @@ export const MODULE_ICON_MAP = {
   GlobeLock,
   ShieldAlert,
   FileSearch,
-  GraduationCap,
   UserCheck,
 };

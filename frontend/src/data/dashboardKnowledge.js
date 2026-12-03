@@ -3,7 +3,7 @@ export const THREAT_VECTORS = [
     id: 'phishing',
     route: '/phishing',
     title: 'Phishing & Credential Harvesting',
-    category: 'Social Engineering',
+    category: 'URL & Link Threats',
     phase: 'Phase 3',
     icon: 'GlobeLock',
     description:
@@ -17,21 +17,21 @@ export const THREAT_VECTORS = [
       'Never authenticate through an unsolicited link; inspect the exact registered domain and navigate independently.',
   },
   {
-    id: 'digital-arrest',
-    route: '/digital-arrest',
-    title: 'Digital Arrest Scams',
-    category: 'Coercive Impersonation',
+    id: 'social-engineering',
+    route: '/social-engineering',
+    title: 'Social Engineering & Scam Analysis',
+    category: 'Scams, Fraud & Coercion',
     phase: 'Phase 4',
     icon: 'ShieldAlert',
     description:
-      'Scammers impersonating police, customs, or cyber-cell officers over video calls to coerce victims into isolation and "verification" transfers.',
+      'Manipulation and coercion campaigns including digital arrest scams, fake authority impersonation, banking and financial fraud messages, OTP theft attempts, and suspicious WhatsApp or phishing messages.',
     observedTactics: [
-      'Fake FIRs, forged court warrants, or fabricated courier seizure claims',
-      'Demand to stay on continuous video call ("virtual custody")',
-      'Pressure to transfer funds to "safe" or "RBI audit" accounts',
+      'Digital arrest scams & fake police/customs/court warrants over video calls',
+      'Banking/financial fraud alerts, KYC threats, and OTP theft attempts',
+      'Suspicious WhatsApp messages & phishing lures exploiting artificial urgency',
     ],
     primaryDefense:
-      'Law enforcement agencies do not conduct arrests over video calls or demand money transfers to clear charges.',
+      'Law enforcement and banks never arrest over video calls, demand OTPs, or ask for funds to verify innocence; verify independently via official channels.',
   },
   {
     id: 'apk-malware',
@@ -58,7 +58,7 @@ export const EMERGENCY_TRIAGE_STEPS = [
     step: '01',
     title: 'Break Artificial Urgency',
     detail:
-      'Legitimate institutions and law enforcement never require immediate secrecy, continuous video monitoring, or instant payments.',
+      'Legitimate institutions and law enforcement never require immediate secrecy, OTP sharing, continuous video monitoring, or instant transfers.',
   },
   {
     id: 'verify',
@@ -72,7 +72,7 @@ export const EMERGENCY_TRIAGE_STEPS = [
     step: '03',
     title: 'Preserve Evidence Before Acting',
     detail:
-      'Capture the exact URL, caller ID, transaction reference, or APK hash without executing suspicious files or granting permissions.',
+      'Capture the exact URL, message text, caller ID, transaction reference, or APK hash without executing suspicious files or granting permissions.',
   },
 ];
 
@@ -80,37 +80,32 @@ export const BUILD_PHASES = [
   {
     phase: 'Phase 1',
     title: 'Architecture & Dashboard Shell',
-    status: 'In Progress',
+    status: 'Completed',
     detail: 'Vite + React + Tailwind CSS workspace, modular layout, and client-side URL structural pre-screen.',
   },
   {
     phase: 'Phase 2',
     title: 'Backend API & Authentication',
-    status: 'Planned',
+    status: 'Completed',
     detail: 'Node.js + Express server, environment-protected secrets, Firebase Auth, and Firestore rules.',
   },
   {
     phase: 'Phase 3',
-    title: 'Phishing & URL Analysis Engine',
-    status: 'Planned',
-    detail: 'Server-side URL/DNS/header checks paired with Gemini API contextual explanation.',
+    title: 'Phishing & URL Analysis Lab',
+    status: 'Completed',
+    detail: 'SSRF-guarded URL/DNS/redirect checks paired with Gemini API contextual explanation and scan history.',
   },
   {
     phase: 'Phase 4',
-    title: 'Digital Arrest Scam Simulator',
-    status: 'Planned',
-    detail: 'Interactive branching coercion scenarios with real-time red-flag breakdown.',
+    title: 'Social Engineering & Scam Analysis',
+    status: 'Completed',
+    detail:
+      'Digital arrest scams, fake authority impersonation, banking/OTP fraud, and suspicious WhatsApp/phishing message analysis.',
   },
   {
     phase: 'Phase 5',
     title: 'Static APK Security Analyzer',
-    status: 'Planned',
+    status: 'Completed',
     detail: 'Non-executing manifest, permission, certificate, and SHA-256 inspection pipeline.',
-  },
-  {
-    phase: 'Phase 6',
-    title: 'Learning Centre, Quizzes & Hardening',
-    status: 'Planned',
-    detail: 'Educational modules, scored quizzes, Firestore persistence, and full end-to-end verification.',
   },
 ];

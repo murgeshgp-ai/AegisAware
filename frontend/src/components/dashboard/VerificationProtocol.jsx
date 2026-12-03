@@ -6,7 +6,7 @@ export function VerificationProtocol({ completedIds, onToggleStep, onResetSteps 
   return (
     <SectionCard
       title="Incident Response Triage Protocol"
-      subtitle="Interactive verification steps when facing a suspected phishing message, digital arrest call, or sideloaded APK."
+      subtitle="Interactive verification steps when facing a suspected phishing message, digital arrest or authority impersonation scam, OTP fraud attempt, or sideloaded APK."
       action={
         completedIds.length > 0 && (
           <button

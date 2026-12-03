@@ -85,7 +85,7 @@ export function Sidebar({ isOpen, onClose }) {
           <div className="rounded-lg border border-slate-800 bg-[#0D1322] p-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-200">Build Stage</span>
-              <span className="font-mono text-[11px] text-cyan-300">Phase 3 / 6</span>
+              <span className="font-mono text-[11px] text-cyan-300">Phase 5 / 5</span>
             </div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
               Evidence-first security posture: local pre-checks never claim a target is safe without full corroboration.

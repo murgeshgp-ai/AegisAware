@@ -29,7 +29,7 @@ export function ThreatVectorCards() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-cyan-500/25 bg-cyan-500/10 text-cyan-300">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <StatusBadge tone="planned">{vector.phase}</StatusBadge>
+                  <StatusBadge tone="active">{vector.phase}</StatusBadge>
                 </div>
 
                 <div>
@@ -64,7 +64,11 @@ export function ThreatVectorCards() {
                   to={vector.route}
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-300 transition-colors hover:text-cyan-200"
                 >
-                  Inspect Module Specification
+                  {vector.id === 'phishing'
+                    ? 'Open Phishing & URL Lab'
+                    : vector.id === 'social-engineering'
+                      ? 'Open Social Engineering Lab'
+                      : 'Open APK Security Analyzer'}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>

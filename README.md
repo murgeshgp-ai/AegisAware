@@ -1,117 +1,131 @@
-# AegisAware – Cyber Security Awareness Platform for Phishing, Digital Arrest Scams, and Malicious Applications
+# AegisAware – Cyber Security Threat Detection & Awareness Platform
 
-An academic, full-stack cybersecurity awareness and threat-triage platform designed to help students, researchers, educators, and community members inspect suspicious URLs, recognize social-engineering tactics, and follow evidence-based verification protocols.
+An academic, full-stack cybersecurity threat detection, triage, and awareness platform covering **Phishing & Suspicious URLs**, **Social Engineering & Digital Arrest Scams**, and **Static Android APK Security Analysis**.
 
 ---
 
 ## Table of Contents
 
-1. [Project Overview](#1-project-overview)
-2. [Problem Statement](#2-problem-statement)
-3. [Key Features](#3-key-features)
-4. [Technology Stack](#4-technology-stack)
-5. [Project Architecture](#5-project-architecture)
-6. [Project Folder Structure](#6-project-folder-structure)
-7. [Installation and Setup](#7-installation-and-setup)
-8. [Environment Variables](#8-environment-variables)
-9. [API Endpoints](#9-api-endpoints)
-10. [Security Features](#10-security-features)
-11. [Current Project Status](#11-current-project-status)
-12. [Future Enhancements](#12-future-enhancements)
+1. [Project Overview & Objectives](#1-project-overview--objectives)
+2. [Active Platform Modules](#2-active-platform-modules)
+3. [Social Engineering & Scam Analysis Capabilities](#3-social-engineering--scam-analysis-capabilities)
+4. [APK Security Analysis Capabilities & Limitations](#4-apk-security-analysis-capabilities--limitations)
+5. [Technology Stack](#5-technology-stack)
+6. [System Architecture & Project Structure](#6-system-architecture--project-structure)
+7. [API Endpoints](#7-api-endpoints)
+8. [Installation & Local Development](#8-installation--local-development)
+9. [Environment Variables](#9-environment-variables)
+10. [Security Controls](#10-security-controls)
+11. [Testing Commands & Verified Results](#11-testing-commands--verified-results)
+12. [Known Limitations & Future Improvements](#12-known-limitations--future-improvements)
 13. [Disclaimer](#13-disclaimer)
 
 ---
 
-## 1. Project Overview
+## 1. Project Overview & Objectives
 
-**AegisAware** is a modular React, Node.js/Express, Firebase, and Google Gemini API web application built in incremental phases for academic cybersecurity education and threat triage.
+**AegisAware** is a full-stack cybersecurity web application built with React, Vite, Tailwind CSS, Node.js, Express, Firebase Authentication, Cloud Firestore, and the Google Gemini API.
 
-Rather than relying on synthetic threat counters or unverified "safe/unsafe" badges, AegisAware surfaces deterministic structural, DNS, and HTTP redirect observations alongside structured AI awareness explanations—and enforces an explicit **evidence-first policy**: an absence of detected anomalies never produces a "Safe" guarantee.
-
----
-
-## 2. Problem Statement
-
-Everyday users—especially students and community members—face three widespread cyber threat vectors:
-
-1. **Phishing & Credential Harvesting:** Deceptive links using Punycode/IDN homographs (`xn--`), `@` userinfo masking, nested subdomains, and URL shorteners delivered over SMS, email, and messaging apps.
-2. **Digital Arrest & Coercive Impersonation Scams:** Fraudsters impersonating law-enforcement or regulatory officials over video or voice calls to manufacture urgency and coerce money transfers.
-3. **Malicious Sideloaded Android Applications (APKs):** Trojanized `.apk` files distributed outside official app stores that abuse SMS and Accessibility permissions.
-
-AegisAware provides a unified workspace to pre-screen and inspect suspicious links safely, follow incident-response verification checklists, and establish the foundation for upcoming scam simulations, static APK analysis, and learning modules.
+### Project Objectives
+- Provide an accessible, practical threat-triage workspace for students, faculty, and community members facing phishing links, coercive impersonation scams, and suspicious Android `.apk` packages.
+- Combine deterministic technical inspection (URL/DNS/redirect checks, scam-pattern detection, and non-executing static APK manifest/permission parsing) with server-side AI explanations.
+- Enforce an **evidence-first analysis policy**: AegisAware distinguishes observed evidence from heuristic warnings, never fabricates security metrics, and never claims an unflagged URL, message, or APK is guaranteed safe.
 
 ---
 
-## 3. Key Features
+## 2. Active Platform Modules
 
-### Phase 1 – Cybersecurity Dashboard & Local Triage (`/` route)
-- **Responsive Operations Shell:** Dark navy and charcoal interface with cyan accents, desktop sidebar, and mobile slide-over drawer.
-- **Session-Accurate Readiness Banner:** Displays real activity from the current browser session (local URL pre-checks run, incident triage steps checked, and platform build phase) without fabricated statistics.
-- **Client-Side Preliminary URL Structural Pre-Screen:** Parses URLs locally in the browser without fetching the target, checking for executable/local URI schemes (`javascript:`, `data:`, `vbscript:`, `file:`), `@` userinfo masking, raw IP hosts, `xn--` Punycode labels, deep subdomain nesting, non-standard ports, plain `http://`, and multi-hyphenated trust terms.
-- **Interactive Incident Response Triage Protocol:** Toggleable three-step verification checklist (*Break Artificial Urgency*, *Verify via Independent Channels*, *Preserve Evidence Before Acting*).
-- **Core Threat Focus Cards & Phased Roadmap:** Overview cards for Phishing, Digital Arrest Scams, and Malicious APKs, alongside module specification previews (`/digital-arrest`, `/apk-analysis`, `/learning`) for upcoming phases.
+All five core modules (Phases 1–5) are implemented and active:
 
-### Phase 2 – Authentication & Cloud Firestore Integration (`/profile` route)
-- **Firebase Authentication (Email/Password):** Real account registration, sign-in, `onAuthStateChanged` session tracking, and sign-out using the Firebase Web SDK.
-- **Backend ID Token Verification:** Express `requireAuth` middleware verifies Bearer ID tokens using the Firebase Admin SDK (`adminAuth.verifyIdToken`).
-- **Academic Community Profile Persistence:** Authenticated users can read and update their profile (`displayName`, `organization`, and `role`: `student`, `researcher`, `educator`, or `community_member`) stored in Cloud Firestore under `users/{uid}`.
-- **Restrictive Firestore Security Rules:** Default-deny `firestore.rules` restricting `users/{userId}` reads and validated writes to the authenticated owner while denying direct client writes to backend-managed subcollections.
+| Module | Route | Phase | Summary |
+| :--- | :--- | :--- | :--- |
+| **Dashboard** | `/` | Phase 1 | Operations overview, session-accurate metrics, client-side preliminary URL structural pre-screen, interactive incident triage checklist, threat focus cards, and build roadmap |
+| **Profile & Account** | `/profile` | Phase 2 | Firebase Email/Password authentication, backend ID token verification check, and Cloud Firestore academic profile management (`users/{uid}`) |
+| **Phishing & URL Lab** | `/phishing` | Phase 3 | SSRF-guarded URL normalization, DNS resolution, manual HTTP redirect tracing (max `5` hops), Gemini contextual debrief, phishing link anatomy guide, and per-user Firestore scan history |
+| **Social Engineering & Scam Analysis** | `/social-engineering` | Phase 4 | Multi-channel scam & coercion analysis for digital arrest scams, authority impersonation, banking/OTP fraud, and WhatsApp/phishing messages with Gemini debrief and Firestore history |
+| **APK Security Analysis** | `/apk-analysis` | Phase 5 | Non-executing static `.apk` inspection extracting `AndroidManifest.xml` metadata, permissions, SHA-256/MD5 hashes, and structural risk indicators with Firestore history |
 
-### Phase 3 – Phishing & Suspicious URL Analysis Lab (`/phishing` route)
-- **Server-Side Structural & Network Inspection:** Normalizes submitted URLs, evaluates structural patterns, resolves DNS A/AAAA records, and traces up to `5` HTTP redirect hops (`HEAD` with non-executing `GET` fallback on `405`/`501` and immediate response stream destruction).
-- **SSRF & DNS Rebinding Guard:** Blocks private, loopback, CGNAT, link-local, and cloud metadata IPv4/IPv6 addresses, pins the validated IP per hop, and revalidates every redirect destination.
-- **Gemini Contextual Awareness Debrief:** Server-side `@google/genai` Interactions API integration (`gemini-3.8-flash` default via `GEMINI_MODEL`, falling back to `gemini-3.5-flash-lite` on transient/availability errors; `geminiClient.js` also lists `gemini-4-hydrogen` as a secondary code fallback subject to API project verification, using `thinking_level: "low"` and JSON Schema `response_format`) explaining observed technical signals and optional user-pasted SMS/email context without claiming unflagged URLs are safe.
-- **Per-User Scan History:** Authenticated users can optionally save inspection reports to Firestore (`users/{uid}/urlScans/{scanId}`), reload past reports, and delete their own saved records.
-- **Phishing Link Anatomy Reference:** Educational cards illustrating common URL obfuscation techniques.
+*(Note: `/digital-arrest` automatically redirects to `/social-engineering` for backwards compatibility.)*
 
 ---
 
-## 4. Technology Stack
+## 3. Social Engineering & Scam Analysis Capabilities
 
-| Layer | Technologies & Packages |
+Implemented in [socialEngineeringService.js](backend/src/services/socialEngineeringService.js), [socialEngineeringRoutes.js](backend/src/routes/socialEngineeringRoutes.js), and [SocialEngineeringPage.jsx](frontend/src/pages/SocialEngineeringPage.jsx):
+
+- **Supported Channels:** `whatsapp`, `sms`, `email`, `call_transcript`, and `other` (`10`–`4000` characters).
+- **Threat Categories Detected:**
+  1. **Digital Arrest & Virtual Custody:** Detects coercive video-call/Skype custody demands, isolation tactics, and "digital arrest" threats.
+  2. **Fake Authority Impersonation:** Flags impersonation of CBI, NCB, ED, Cyber Cell, Crime Branch, TRAI, Customs, Income Tax, or courts, as well as fake FIRs, non-bailable warrants, and parcel-seizure stories.
+  3. **OTP & Credential Theft:** Detects requests for OTPs, MPINs, UPI PINs, CVVs, or remote-access tools (`AnyDesk`, `TeamViewer`, `QuickSupport`, `RustDesk`).
+  4. **Financial Coercion & Banking Fraud:** Flags "safe/RBI/audit account" transfers, escrow/clearance fees, KYC suspension threats, and lottery/refund lures.
+  5. **Urgency & Secrecy Pressure:** Flags artificial countdowns (`within 2 hours`, `final warning`) and secrecy demands.
+  6. **Embedded Link Extraction:** Extracts URLs found in the message and inspects their structure (plain HTTP, raw IP hosts, `@` userinfo masking, `xn--` Punycode, URL shorteners) with one-click navigation to `/phishing`.
+- **Evidence Distinction & AI Context:** Findings explicitly separate `detected_evidence` from `heuristic_warning`. When `GEMINI_API_KEY` is configured, `explainSocialEngineeringMessage` returns a structured summary, impersonation analysis, manipulation tactics, and safe actions.
+- **Authenticated History:** Users can save, view, and delete reports under `users/{uid}/socialEngineeringAnalyses/{analysisId}`.
+
+---
+
+## 4. APK Security Analysis Capabilities & Limitations
+
+Implemented in [apkAnalysisService.js](backend/src/services/apkAnalysisService.js), [apkBinaryXmlParser.js](backend/src/services/apkBinaryXmlParser.js), [apkPermissionsCatalog.js](backend/src/services/apkPermissionsCatalog.js), [apkAnalysisRoutes.js](backend/src/routes/apkAnalysisRoutes.js), and [ApkAnalysisPage.jsx](frontend/src/pages/ApkAnalysisPage.jsx):
+
+### Capabilities
+- **Strict Upload Validation:** Accepts `.apk` files up to `20 MB` strictly in memory (`multer.memoryStorage()`), verifying `PK` ZIP magic bytes (`0x50 0x4B 0x03 0x04`), entry count limits (`6000`), uncompressed size limits (`120 MB`), and manifest size limits (`5 MB`).
+- **Cryptographic & Archive Inspection:** Computes `SHA-256` and `MD5` digests, counts `classes*.dex` files, lists native `.so` ABIs under `lib/`, lists v1 signature files under `META-INF/`, flags Zip-Slip path traversal entries (`../`), and flags embedded executables/APKs/DEX payloads inside `assets/` or `res/raw/`.
+- **Binary `AndroidManifest.xml` Parsing (AXML):** Pure-JavaScript static parser extracting `packageName`, `applicationLabel`, `versionName`, `versionCode`, `minSdkVersion`, `targetSdkVersion`, `debuggable`, `allowBackup`, `usesCleartextTraffic`, exported components (`android:exported="true"`), and declared `<uses-permission>` entries.
+- **Dangerous Permission & Combination Analysis:** Evaluates permissions against a security catalog (`BIND_ACCESSIBILITY_SERVICE`, `READ_SMS`, `RECEIVE_SMS`, `SEND_SMS`, `SYSTEM_ALERT_WINDOW`, `REQUEST_INSTALL_PACKAGES`, `BIND_DEVICE_ADMIN`, location, microphone, camera, contacts, storage) and flags high-risk combinations (such as `Accessibility + SMS/Overlay` and `SMS + Overlay`).
+- **Zero Binary Execution:** Uploaded APKs are never written to execution directories, installed, or run.
+
+### Limitations
+- Static inspection only: DEX bytecode is **not** decompiled or executed in a dynamic sandbox, so obfuscated runtime payloads or dynamic network C2 calls cannot be observed.
+- Parses v1 `META-INF/` signature presence (`*.RSA`, `*.DSA`, `*.EC`, `*.SF`), not APK Signature Scheme v2/v3 ZIP Signing Block X.509 certificate chains.
+- Does not parse `resources.arsc`; when `android:label` points to a compiled resource ID (`@0x...`), the report honestly marks it as unresolved (`Unavailable / Resource Ref`) instead of guessing.
+- Clean static results return `unverified_static_only` (`No High-Risk Static Indicators — Unverified`) and never claim an APK is completely safe.
+
+---
+
+## 5. Technology Stack
+
+| Layer | Technologies & Versions |
 | :--- | :--- |
 | **Frontend** | React (`^19.3.1`), Vite (`^8.4.0`), Tailwind CSS (`^4.3.5`), `@tailwindcss/vite`, React Router DOM (`^7.18.7`), Lucide React (`^1.86.0`), Firebase Web SDK (`^13.4.0`), Oxlint (`^1.94.0`) |
-| **Backend** | Node.js (ESM), Express (`^4.21.2`), `@google/genai` (`^3.6.1`), Firebase Admin SDK (`^13.2.0`), Zod (`^3.24.2`), Helmet (`^8.1.0`), CORS (`^2.8.5`), `express-rate-limit` (`^7.5.0`), `dotenv` (`^16.4.7`) |
-| **Authentication & Database** | Firebase Authentication (Email/Password), Cloud Firestore (Production mode with custom `firestore.rules`) |
+| **Backend** | Node.js (`>=20.0.0`, ESM), Express (`^4.21.2`), `@google/genai` (`^3.6.1`), Firebase Admin SDK (`^13.2.0`), Multer (`^2.5.0`), AdmZip (`^0.6.1`), Zod (`^3.24.2`), Helmet (`^8.1.0`), CORS (`^2.8.5`), `express-rate-limit` (`^7.5.0`), `dotenv` (`^16.4.7`) |
+| **Authentication & Database** | Firebase Authentication (Email/Password), Cloud Firestore (Production mode with default-deny `firestore.rules`) |
 | **AI Integration** | Google Gemini API via `@google/genai` Interactions API (`store: false`, server-side only) |
+| **Deployment Config** | Vercel (`frontend/vercel.json`) and Render (`render.yaml`) |
 
 ---
 
-## 5. Project Architecture
+## 6. System Architecture & Project Structure
 
 ```text
 +-------------------------------+     HTTP/HTTPS + Bearer ID Token      +----------------------------------+
 |     React + Vite Frontend     | ------------------------------------> |      Node.js + Express API       |
 |   (frontend/, port 5173)      | <------------------------------------ |      (backend/, port 5000)       |
-+---------------+---------------+            JSON Responses             +-------+------------------+-------+
-                |                                                               |                  |
-                | Firebase Web SDK                                              | Admin SDK        | @google/genai
-                | (Email/Password Auth)                                         | (ADC / JSON)     | (Backend-only)
-                v                                                               v                  v
-+-------------------------------+                                       +------------------+  +------------------+
-|    Firebase Authentication    |                                       | Cloud Firestore  |  |  Google Gemini   |
-+-------------------------------+                                       | (users/{uid}/..) |  | Interactions API |
-                                                                        +------------------+  +------------------+
++---------------+---------------+            JSON Responses             +---+------------------+-----------+
+                |                                                           |                  |
+                | Firebase Web SDK                                          | Admin SDK        | @google/genai
+                | (Email/Password Auth)                                     | (ADC / Cert)     | (Backend-only)
+                v                                                           v                  v
++-------------------------------+                                   +---------------+  +------------------+
+|    Firebase Authentication    |                                   |Cloud Firestore|  |  Google Gemini   |
++-------------------------------+                                   |(users/{uid}/.)|  | Interactions API |
+                                                                    +---------------+  +------------------+
 ```
-
-- **Frontend (`frontend/`):** Manages client-side routing, dark-theme UI rendering, local preliminary URL syntax checks (`urlPrecheck.js`), and Firebase Authentication (`AuthContext.jsx`). Obtains Firebase ID tokens via `getIdToken()` and sends them in `Authorization: Bearer <token>` headers to protected backend endpoints.
-- **Backend (`backend/`):** Applies `helmet` security headers, CORS origin filtering, rate limiting, Zod schema validation, and Firebase ID token verification (`requireAuth`). Runs SSRF-protected DNS/redirect inspection and invokes the Gemini API exclusively from the server.
-- **Firebase & Firestore:** Firebase Authentication manages user accounts. Cloud Firestore stores `users/{uid}` profiles and backend-written `users/{uid}/urlScans/{scanId}` records. Direct client writes to scan, simulation, APK, and quiz subcollections are denied in `firestore.rules`.
-- **Gemini Integration:** `backend/src/config/geminiClient.js` reads `GEMINI_API_KEY` from `backend/.env` and passes only sanitized inspection results and optional user-provided lure text (`store: false`, `max_output_tokens: 900`). If `GEMINI_API_KEY` is blank, deterministic inspection still runs and returns `aiSummary.available: false`.
-
----
-
-## 6. Project Folder Structure
 
 ```text
 cyber-awareness-platform/
 ├── .gitignore
 ├── README.md
 ├── firestore.rules
+├── render.yaml
 ├── backend/
 │   ├── .env.example
 │   ├── package.json
 │   ├── package-lock.json
+│   ├── tests/
+│   │   └── phase4And5.test.js
 │   └── src/
 │       ├── app.js
 │       ├── server.js
@@ -123,12 +137,20 @@ cyber-awareness-platform/
 │       │   ├── authMiddleware.js
 │       │   └── errorHandler.js
 │       ├── routes/
+│       │   ├── apkAnalysisRoutes.js
 │       │   ├── authRoutes.js
 │       │   ├── healthRoutes.js
+│       │   ├── socialEngineeringRoutes.js
 │       │   └── urlAnalysisRoutes.js
-│       └── services/
-│           ├── ssrfGuard.js
-│           └── urlAnalysisService.js
+│       ├── services/
+│       │   ├── apkAnalysisService.js
+│       │   ├── apkBinaryXmlParser.js
+│       │   ├── apkPermissionsCatalog.js
+│       │   ├── socialEngineeringService.js
+│       │   ├── ssrfGuard.js
+│       │   └── urlAnalysisService.js
+│       └── utils/
+│           └── firestoreHelpers.js
 └── frontend/
     ├── .env.example
     ├── .gitignore
@@ -137,6 +159,7 @@ cyber-awareness-platform/
     ├── index.html
     ├── package.json
     ├── package-lock.json
+    ├── vercel.json
     ├── vite.config.js
     ├── public/
     │   ├── favicon.svg
@@ -150,6 +173,10 @@ cyber-awareness-platform/
         │   ├── react.svg
         │   └── vite.svg
         ├── components/
+        │   ├── apk/
+        │   │   ├── ApkHistoryList.jsx
+        │   │   ├── ApkReportView.jsx
+        │   │   └── ApkUploadForm.jsx
         │   ├── dashboard/
         │   │   ├── ArchitectureRoadmap.jsx
         │   │   ├── QuickPreCheck.jsx
@@ -165,6 +192,11 @@ cyber-awareness-platform/
         │   │   ├── ScanHistoryList.jsx
         │   │   ├── UrlAnalysisForm.jsx
         │   │   └── UrlVerdictReport.jsx
+        │   ├── socialEngineering/
+        │   │   ├── ScamHistoryList.jsx
+        │   │   ├── ScamMessageForm.jsx
+        │   │   ├── ScamTacticsGuide.jsx
+        │   │   └── ScamVerdictReport.jsx
         │   └── ui/
         │       ├── SectionCard.jsx
         │       └── StatusBadge.jsx
@@ -178,11 +210,13 @@ cyber-awareness-platform/
         ├── data/
         │   └── dashboardKnowledge.js
         ├── pages/
+        │   ├── ApkAnalysisPage.jsx
         │   ├── DashboardPage.jsx
         │   ├── ModulePreviewPage.jsx
         │   ├── NotFoundPage.jsx
         │   ├── PhishingLabPage.jsx
-        │   └── ProfileAuthPage.jsx
+        │   ├── ProfileAuthPage.jsx
+        │   └── SocialEngineeringPage.jsx
         └── utils/
             ├── apiClient.js
             └── urlPrecheck.js
@@ -190,99 +224,95 @@ cyber-awareness-platform/
 
 ---
 
-## 7. Installation and Setup
+## 7. API Endpoints
+
+All `/api` routes enforce an in-memory global rate limiter (`150` requests per `15` minutes per IP). Protected routes require `Authorization: Bearer <firebase-id-token>` verified by `requireAuth`.
+
+| Method | Endpoint | Auth | Rate Limit | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/api/health` | No | Global (`150 / 15m`) | Service health, `phase: 5`, and boolean `firebaseAdminConfigured` / `geminiConfigured` status |
+| `GET` | `/api/auth/me` | Yes | Global (`150 / 15m`) | Returns verified Firebase token claims and `users/{uid}` Firestore profile |
+| `PUT` | `/api/auth/profile` | Yes | Global (`150 / 15m`) | Validates `displayName`, `organization`, and `role` via Zod and updates `users/{uid}` |
+| `POST` | `/api/url-analysis/analyze` | Yes | Global + `30 / 15m` | Runs SSRF-safe URL/DNS/redirect inspection + optional Gemini debrief and optionally saves to `users/{uid}/urlScans` |
+| `GET` | `/api/url-analysis/history` | Yes | Global (`150 / 15m`) | Lists up to `20` saved URL scans for `req.user.uid` |
+| `DELETE` | `/api/url-analysis/history/:scanId` | Yes | Global (`150 / 15m`) | Deletes a URL scan owned by `req.user.uid` |
+| `POST` | `/api/social-engineering/analyze` | Yes | Global + `30 / 15m` | Runs scam/impersonation/OTP detection + optional Gemini debrief and optionally saves to `users/{uid}/socialEngineeringAnalyses` |
+| `GET` | `/api/social-engineering/history` | Yes | Global (`150 / 15m`) | Lists up to `20` saved scam analyses for `req.user.uid` |
+| `DELETE` | `/api/social-engineering/history/:analysisId` | Yes | Global (`150 / 15m`) | Deletes a scam analysis owned by `req.user.uid` |
+| `POST` | `/api/apk-analysis/analyze` | Yes | Global + `15 / 15m` | Accepts `multipart/form-data` (`apk` field, max `20 MB`), performs static APK inspection, and optionally saves to `users/{uid}/apkAnalyses` |
+| `GET` | `/api/apk-analysis/history` | Yes | Global (`150 / 15m`) | Lists up to `20` saved APK reports for `req.user.uid` |
+| `DELETE` | `/api/apk-analysis/history/:analysisId` | Yes | Global (`150 / 15m`) | Deletes an APK report owned by `req.user.uid` |
+
+---
+
+## 8. Installation & Local Development
 
 ### Prerequisites
-- **Node.js** (v20+ recommended; developed on Node.js v26) and **npm**
-- A **Firebase project** with:
-  - Email/Password sign-in enabled in **Firebase Authentication**
-  - **Cloud Firestore** created in Production mode
-  - A registered Web App for client SDK configuration
-  - A downloaded **Firebase Admin SDK service account JSON file** stored **outside** this repository
-- *(Optional for AI debriefs)* A **Google Gemini API key**
+- **Node.js** `>=20.0.0` and **npm**
+- A **Firebase project** with Email/Password Authentication enabled, Cloud Firestore in Production mode, Web App config, and an Admin SDK service account JSON stored **outside** the repository
+- *(Optional)* A **Google Gemini API key**
 
-### 1. Clone the Repository
+### Setup Steps
 
 ```bash
+# 1. Clone repository
 git clone https://github.com/murgeshgp-ai/AegisAware.git
 cd AegisAware
-```
 
-### 2. Install Dependencies
-
-```bash
+# 2. Install dependencies
 npm --prefix backend install
 npm --prefix frontend install
 ```
 
-### 3. Configure Environment Files
-
-Create untracked `.env` files from the provided templates (see [Environment Variables](#8-environment-variables)):
-
 ```bash
-# macOS / Linux (Git Bash)
+# 3. Create environment files (macOS / Linux / Git Bash)
 cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
 
 ```powershell
-# Windows PowerShell
+# 3. Create environment files (Windows PowerShell)
 Copy-Item backend/.env.example backend/.env
 Copy-Item frontend/.env.example frontend/.env
 ```
 
-Fill in `GOOGLE_APPLICATION_CREDENTIALS` (and optionally `GEMINI_API_KEY`) in `backend/.env`, and your Firebase Web App values in `frontend/.env`.
-
-### 4. Publish Firestore Security Rules
-
-Copy the contents of `firestore.rules` into **Firebase Console → Firestore Database → Rules** and publish them (or deploy via `firebase deploy --only firestore:rules` if Firebase CLI is configured).
-
-### 5. Run the Application
-
-Start the backend and frontend servers in separate terminals:
+4. Publish `firestore.rules` in **Firebase Console → Firestore Database → Rules**.
+5. Start backend and frontend in separate terminals:
 
 ```bash
-# Terminal 1 — Start Express backend (http://localhost:5000)
+# Terminal 1 — Backend (http://localhost:5000)
 npm --prefix backend run dev
-# Or without watch mode:
-npm --prefix backend start
 ```
 
 ```bash
-# Terminal 2 — Start Vite frontend (http://localhost:5173)
+# Terminal 2 — Frontend (http://localhost:5173)
 npm --prefix frontend run dev
-```
-
-### 6. Lint and Production Build (Frontend)
-
-```bash
-npm --prefix frontend run lint
-npm --prefix frontend run build
 ```
 
 ---
 
-## 8. Environment Variables
+## 9. Environment Variables
 
-Both `backend/.env` and `frontend/.env` are excluded by `.gitignore`. Never commit real credentials or store service account JSON files inside the repository.
+Both `backend/.env` and `frontend/.env` are ignored by `.gitignore`. Never commit secrets or place service account JSON files inside the repository.
 
-### Backend (`backend/.env` — template in `backend/.env.example`)
-
-| Variable | Required | Default / Example | Description |
-| :--- | :--- | :--- | :--- |
-| `PORT` | No | `5000` | Port for the Express API server |
-| `NODE_ENV` | No | `development` | Runtime environment (`development`, `test`, `production`) |
-| `CORS_ORIGIN` | No | `http://localhost:5173` | Allowed frontend origin for CORS (no trailing slash) |
-| `FIREBASE_PROJECT_ID` | No | `aegisaware` | Firebase project ID passed to Firebase Admin SDK |
-| `GOOGLE_APPLICATION_CREDENTIALS` | Yes (for Auth/Firestore) | `C:/path/outside/project/service-account.json` | Absolute path to your Firebase Admin service account JSON file stored **outside** the repository |
-| `GEMINI_API_KEY` | Optional | *(blank)* | Server-side Google Gemini API key; when blank, deterministic inspection runs without AI debriefs |
-| `GEMINI_MODEL` | No | `gemini-3.8-flash` | Preferred Gemini model for `interactions.create` |
-
-### Frontend (`frontend/.env` — template in `frontend/.env.example`)
+### Backend (`backend/.env` — from `backend/.env.example`)
 
 | Variable | Required | Default / Example | Description |
 | :--- | :--- | :--- | :--- |
-| `VITE_API_BASE_URL` | No | `http://localhost:5000` | Base URL of the Express backend |
+| `PORT` | No | `5000` | Express server port |
+| `NODE_ENV` | No | `development` | `development`, `test`, or `production` |
+| `CORS_ORIGIN` | No | `http://localhost:5173` | Comma-separated allowed `http(s)` origins |
+| `FIREBASE_PROJECT_ID` | No | `aegisaware` | Firebase project ID |
+| `GOOGLE_APPLICATION_CREDENTIALS` | Yes (local / secret file) | `C:/path/outside/project/service-account.json` | Absolute path to Firebase Admin JSON outside repo |
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | Alternative (PaaS) | *(blank)* | Raw JSON credentials string for PaaS deployments (e.g., Render) |
+| `GEMINI_API_KEY` | Optional | *(blank)* | Server-side Gemini API key; deterministic analysis still runs if blank |
+| `GEMINI_MODEL` | No | `gemini-3.8-flash` | Preferred Gemini model (with `gemini-3.5-flash-lite` fallback) |
+
+### Frontend (`frontend/.env` — from `frontend/.env.example`)
+
+| Variable | Required | Default / Example | Description |
+| :--- | :--- | :--- | :--- |
+| `VITE_API_BASE_URL` | No | `http://localhost:5000` | Backend API base URL |
 | `VITE_FIREBASE_API_KEY` | Yes | *(from Firebase Console)* | Firebase Web App API key |
 | `VITE_FIREBASE_AUTH_DOMAIN` | Yes | `<project-id>.firebaseapp.com` | Firebase Auth domain |
 | `VITE_FIREBASE_PROJECT_ID` | Yes | `aegisaware` | Firebase project ID |
@@ -292,65 +322,55 @@ Both `backend/.env` and `frontend/.env` are excluded by `.gitignore`. Never comm
 
 ---
 
-## 9. API Endpoints
+## 10. Security Controls
 
-All `/api` routes are subject to an in-memory global rate limiter (`150` requests per `15` minutes per IP). Protected routes require an `Authorization: Bearer <firebase-id-token>` header verified by `requireAuth`.
-
-| Method | Endpoint | Auth Required | Rate Limit | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/api/health` | No | Global (`150 / 15m`) | Returns server status, current phase (`3`), and boolean `firebaseAdminConfigured` and `geminiConfigured` flags |
-| `GET` | `/api/auth/me` | Yes (`Bearer` token) | Global (`150 / 15m`) | Returns verified Firebase token claims (`uid`, `email`, `emailVerified`, `name`) and the `users/{uid}` Firestore profile |
-| `PUT` | `/api/auth/profile` | Yes (`Bearer` token) | Global (`150 / 15m`) | Validates `displayName`, `organization`, and `role` with Zod and upserts `users/{uid}` in Firestore |
-| `POST` | `/api/url-analysis/analyze` | Yes (`Bearer` token) | Global + route (`30 / 15m`) | Validates `{ url, contextText?, saveToHistory? }`, runs SSRF-guarded URL/DNS/redirect inspection and optional Gemini debrief, and optionally saves to `users/{uid}/urlScans` |
-| `GET` | `/api/url-analysis/history` | Yes (`Bearer` token) | Global (`150 / 15m`) | Returns up to `20` recent saved scans from `users/{uid}/urlScans` ordered by `createdAt desc` |
-| `DELETE` | `/api/url-analysis/history/:scanId` | Yes (`Bearer` token) | Global (`150 / 15m`) | Deletes a specific saved scan under `users/{uid}/urlScans/{scanId}` after confirming existence under the caller's UID |
+- **Authentication & Authorization:** Protected API endpoints enforce `requireAuth` (`adminAuth.verifyIdToken(idToken)`) and scope all Firestore reads, writes, and deletes strictly to `req.user.uid`.
+- **Server-Side Secret Isolation:** `GEMINI_API_KEY` and Firebase Admin credentials never leave the backend.
+- **SSRF & DNS Rebinding Protection (`ssrfGuard.js` & `urlAnalysisService.js`):** Blocks dangerous URI schemes (`javascript:`, `data:`, `vbscript:`, `file:`, `blob:`), internal/metadata hostnames, and private/loopback/CGNAT/link-local/metadata IPv4 and IPv6 ranges; pins resolved IPs per hop to prevent DNS rebinding; revalidates up to `5` redirect hops with `5000ms` timeouts and immediate response body disposal.
+- **Safe APK Upload & Parsing (`apkAnalysisRoutes.js` & `apkAnalysisService.js`):** Buffers uploads strictly in memory (`20 MB` max), enforces `.apk` extension and `PK` magic bytes, blocks Zip-Slip (`../`) entries, enforces decompression caps (`6000` entries / `120 MB`), and never executes uploaded files.
+- **HTTP Hardening & Rate Limiting:** Uses `helmet`, restricted `CORS_ORIGIN`, `100kb` JSON body cap, `app.set('trust proxy', 1)`, Zod schema validation, and tiered rate limiters (`150 / 15m` globally, `30 / 15m` on URL/scam analysis, `15 / 15m` on APK uploads).
+- **Cloud Firestore Rules (`firestore.rules`):** Default-deny baseline (`allow read, write: if false;`), owner-only validated access on `users/{userId}`, and owner-only read / client `write: if false` on `urlScans`, `socialEngineeringAnalyses`, `apkAnalyses`, `simulationAttempts`, and `quizAttempts`.
 
 ---
 
-## 10. Security Features
+## 11. Testing Commands & Verified Results
 
-- **Firebase ID Token Verification (`backend/src/middleware/authMiddleware.js`):** Protected backend routes require a valid Firebase ID token verified via `adminAuth.verifyIdToken(idToken)` (verifies signature, project audience, and expiry; token-revocation lookups are not enabled). No mock authentication fallback exists.
-- **Server-Side Secret Isolation:** `GEMINI_API_KEY` and `GOOGLE_APPLICATION_CREDENTIALS` remain exclusively on the backend in `backend/.env` and are never sent to the browser.
-- **SSRF & DNS Rebinding Protections (`backend/src/services/ssrfGuard.js` & `urlAnalysisService.js`):**
-  - Rejects dangerous non-web schemes (`javascript:`, `data:`, `vbscript:`, `file:`, `blob:`) as high-risk before any DNS lookup; rejects other non-HTTP(S) protocols with HTTP `400`.
-  - Blocks internal/metadata hostnames (`localhost`, `localhost.localdomain`, `metadata`, `metadata.google.internal`, `metadata.goog`, `instance-data`, and `*.localhost`, `*.local`, `*.internal`, `*.arpa`).
-  - Validates IPv4/IPv6 literals and all resolved `dns.lookup(..., { all: true })` records against unspecified, loopback, RFC1918 private, CGNAT (`100.64.0.0/10`), link-local/cloud metadata (`169.254.0.0/16`, `fc00::/7` including `fd00:ec2::254`), IPv4-mapped/compatible IPv6 (`::ffff:0:0/96`, `::/96`), NAT64 (`64:ff9b::/96`), 6to4 (`2002::/16`), Teredo (`2001::/32`), documentation, and multicast ranges.
-  - Prevents DNS rebinding during the HTTP probe by pinning the validated IP in a custom `lookup` function passed to Node `http`/`https` requests and rechecking `socket.remoteAddress` on connect.
-  - Traces redirects manually up to `5` hops (`5000ms` timeout per hop), revalidating scheme, hostname, and resolved IPs at every hop, and immediately destroys HTTP response bodies without executing HTML or scripts.
-  - **Inspection Scope Boundary:** The URL analyzer does not execute JavaScript in a headless browser, query external blocklists/WHOIS databases, or perform TLS certificate revocation checks.
-- **Validation, Headers & Rate Limiting:** Validates inputs with Zod (`2048`-char URL cap, `1500`-char context cap), applies `helmet` headers, caps JSON request bodies at `100kb`, restricts CORS to `CORS_ORIGIN`, and applies in-memory `express-rate-limit` policies (`150 / 15m` globally, `30 / 15m` on `/api/url-analysis/analyze`).
-- **Cloud Firestore Security Rules (`firestore.rules`):**
-  - Default-deny (`allow read, write: if false;`) on unmatched paths.
-  - Owner-only `read`, `create`, and `update` on `users/{userId}` with strict field allowlisting (`hasOnly`), string length bounds, `role` enum validation, immutable `uid`/`email`/`createdAt`, and `delete` denied.
-  - Owner-only `read` and client `write: if false` on `urlScans`, `simulationAttempts`, `apkAnalyses`, and `quizAttempts` subcollections (backend Admin SDK writes bypass client rules by design).
+### Commands
 
----
+```bash
+# Backend unit, security, and API integration tests
+npm --prefix backend test
 
-## 11. Current Project Status
+# Frontend lint and production build
+npm --prefix frontend run lint
+npm --prefix frontend run build
+```
 
-| Phase | Scope | Status |
-| :--- | :--- | :--- |
-| **Phase 1** | React + Vite setup, dark cybersecurity UI, responsive dashboard, client-side URL structural pre-screen, incident triage checklist | **Completed** |
-| **Phase 2** | Node.js + Express backend, Firebase Auth (Email/Password), ID token middleware, Cloud Firestore profile storage, restrictive `firestore.rules` | **Completed** |
-| **Phase 3** | Phishing & URL Analysis Lab: SSRF-safe DNS/redirect tracing, Gemini structured contextual debrief, per-user Firestore scan history | **Completed** |
-| **Phase 4** | Digital Arrest Scam Awareness & Interactive Simulations | Planned |
-| **Phase 5** | Static Malicious Application & APK Security Analysis | Planned |
-| **Phase 6** | Cybersecurity Learning Centre, Scored Quizzes & End-to-End Hardening | Planned |
+### Verified Results
+- **Backend Automated Test Suite (`npm --prefix backend test`):** **9 / 9 passed** (`0` failed, `0` skipped) covering Phase 4 scam/digital-arrest/OTP/benign detection, Phase 5 binary AXML parsing, permission-combo detection, invalid magic-byte/empty-file rejection, embedded payload & traversal checks, SSRF regression, and unauthenticated `401` enforcement across all protected routes.
+- **Frontend Lint (`npm --prefix frontend run lint`):** Passed via `oxlint` with **0 warnings and 0 errors** across `39` files.
+- **Frontend Production Build (`npm --prefix frontend run build`):** Passed via `vite build` in `1.11s`.
+- **Live Authenticated E2E Check:** Verified live `http://localhost:5000` and `http://localhost:5173/` with temporary Firebase users across `/api/health`, `/api/auth/me`, `/api/url-analysis/*`, `/api/social-engineering/*` (with live Gemini response), and multipart `/api/apk-analysis/*`, including cross-user isolation (`404` on cross-UID delete) and browser rendering checks across desktop (`1280x800`) and mobile (`390x844`) viewports.
 
 ---
 
-## 12. Future Enhancements
+## 12. Known Limitations & Future Improvements
 
-The following capabilities are **planned (not yet implemented)** and currently appear as specification preview pages in the navigation:
+### Known Limitations
+- **APK Dynamic/Bytecode Coverage:** Static inspection only; obfuscated DEX code, native `.so` logic, and runtime network calls are not evaluated.
+- **APK v2/v3 Signing & `resources.arsc`:** V2/v3 ZIP Signing Block certificates and compiled string-table label references (`@0x...`) are not decoded.
+- **In-Memory Rate Limiting:** `express-rate-limit` uses default per-process memory storage rather than a distributed store.
+- **URL Inspection Scope:** Does not run headless browser detonation, WHOIS domain-age queries, or external commercial threat-intelligence feed lookups.
 
-- **Phase 4 – Digital Arrest Scam Simulator (`/digital-arrest`):** Branching interactive call/video coercion scenarios highlighting fake warrants, artificial urgency, and isolation tactics, paired with Gemini debriefing and official helpline verification checklists.
-- **Phase 5 – Static APK Security Analysis (`/apk-analysis`):** Strictly non-executing static inspection of uploaded `.apk` archives (ZIP magic-byte validation, SHA-256 hashing, `AndroidManifest.xml` high-risk permission combinations, and signing certificate metadata without installing or running binaries).
-- **Phase 6 – Learning Centre & Quizzes (`/learning`):** Topic-based awareness curriculum and server-scored quizzes persisted per user in Cloud Firestore.
+### Future Improvements
+- Add `resources.arsc` label decoding and APK Signature Scheme v2/v3 certificate extraction.
+- Integrate external threat-intelligence feeds (e.g., Safe Browsing / URLhaus / WHOIS age) alongside local SSRF-safe checks.
+- Add Redis-backed distributed rate limiting for multi-instance production scaling.
 
 ---
 
 ## 13. Disclaimer
 
-> **Important Notice:** AegisAware is an academic cybersecurity awareness and threat-triage platform. Client-side structural checks, server-side DNS/redirect traces, and Gemini AI explanations are **educational and diagnostic aids only**—they do not perform full sandbox detonation, exhaustive threat-intelligence lookups, or real-time malware scanning.
+> **Important Notice:** AegisAware is an academic cybersecurity threat-triage and awareness platform. URL checks, social-engineering analysis, and static APK inspection are **diagnostic and educational aids only** and do not replace dynamic sandboxing, endpoint protection, or manual verification.
 >
-> **Absence of flagged indicators never guarantees that a URL, message, or website is safe.** When no anomalies are observed, AegisAware explicitly reports **`Unverified — Insufficient Evidence (Not Guaranteed Safe)`**. Always verify domains independently through official applications or trusted public channels before entering credentials, installing software, or authorizing financial transactions.
+> **Absence of flagged indicators never guarantees a URL, message, caller, or APK is safe.** Always verify links, callers, and applications independently through official portals, banks, or verified app stores before sharing credentials, transferring funds, or installing software.

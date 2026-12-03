@@ -3,7 +3,7 @@ import { BUILD_PHASES } from '../../data/dashboardKnowledge';
 import { StatusBadge } from '../ui/StatusBadge';
 
 export function ReadinessBanner({ sessionChecksCount, completedTriageCount, totalTriageCount }) {
-  const activeModuleCount = 1;
+  const completedPhaseCount = BUILD_PHASES.filter((item) => item.status === 'Completed').length;
   const totalPhaseCount = BUILD_PHASES.length;
 
   return (
@@ -15,12 +15,13 @@ export function ReadinessBanner({ sessionChecksCount, completedTriageCount, tota
             <StatusBadge tone="info">Evidence-First Analysis Policy</StatusBadge>
           </div>
           <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-            Cyber Security Awareness &amp; Threat Triage Workspace
+            Cybersecurity Threat Detection &amp; Analysis Workspace
           </h2>
           <p className="text-sm leading-relaxed text-slate-300">
-            Practical defense workspace for phishing links, digital arrest coercion scams, and
-            sideloaded Android APKs. All metrics reflect real activity in this session—no
-            synthetic threat counters or unverified safety guarantees.
+            Practical threat triage workspace for phishing links, social engineering and scam
+            threats (including digital arrest scams), and sideloaded Android APKs. All metrics
+            reflect real activity in this session—no synthetic threat counters or unverified
+            safety guarantees.
           </p>
         </div>
 
@@ -53,9 +54,9 @@ export function ReadinessBanner({ sessionChecksCount, completedTriageCount, tota
               <Layers className="h-4 w-4 text-cyan-400" />
             </div>
             <p className="mt-2 font-mono text-2xl font-semibold text-slate-100">
-              {activeModuleCount}/{totalPhaseCount}
+              {completedPhaseCount}/{totalPhaseCount}
             </p>
-            <p className="mt-1 text-[11px] text-slate-400">Phases live (Frontend Core)</p>
+            <p className="mt-1 text-[11px] text-slate-400">All 5 platform modules live</p>
           </div>
         </div>
       </div>
@@ -63,9 +64,9 @@ export function ReadinessBanner({ sessionChecksCount, completedTriageCount, tota
       <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-amber-500/20 bg-amber-500/5 px-3.5 py-2.5 text-xs text-amber-200/90">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
         <p>
-          <strong>Verification boundary:</strong> Phase 1 provides local structural URL screening
-          and incident response protocols. Backend DNS/WHOIS inspection, Gemini AI reasoning,
-          interactive scam simulations, and static APK parsing are scheduled in Phases 2–5.
+          <strong>Verification boundary:</strong> All URL, social engineering, and static APK
+          analyses surface observed technical indicators and heuristic warnings without executing
+          uploaded binaries or guaranteeing that unflagged targets are safe.
         </p>
       </div>
     </section>

@@ -114,6 +114,10 @@ export function PhishingLabPage() {
     }
   }
 
+  const visibleScans = user ? scans : [];
+  const visibleReport = user ? activeReport : null;
+  const visibleSelectedScanId = user ? selectedScanId : null;
+
   return (
     <AppShell
       pageTitle="Phishing & Suspicious URL Lab"
@@ -128,16 +132,16 @@ export function PhishingLabPage() {
               isAnalyzing={isAnalyzing}
               error={analyzeError}
             />
-            <UrlVerdictReport report={activeReport} />
+            <UrlVerdictReport report={visibleReport} />
           </div>
 
           <div className="xl:col-span-4">
             <ScanHistoryList
               user={user}
-              scans={scans}
+              scans={visibleScans}
               loading={historyLoading}
               error={historyError}
-              selectedScanId={selectedScanId}
+              selectedScanId={visibleSelectedScanId}
               onSelectScan={handleSelectScan}
               onDeleteScan={handleDeleteScan}
               onRefresh={fetchHistory}

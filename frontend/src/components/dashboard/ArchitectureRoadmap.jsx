@@ -10,12 +10,12 @@ export function ArchitectureRoadmap() {
     >
       <ol className="space-y-3">
         {BUILD_PHASES.map((item) => {
-          const isInProgress = item.status === 'In Progress';
+          const isActiveOrDone = item.status === 'In Progress' || item.status === 'Completed';
           return (
             <li
               key={item.phase}
               className={`flex flex-col gap-2 rounded-lg border p-3.5 sm:flex-row sm:items-center sm:justify-between ${
-                isInProgress
+                isActiveOrDone
                   ? 'border-cyan-500/35 bg-cyan-500/5'
                   : 'border-slate-800 bg-[#090E1A]'
               }`}
@@ -30,7 +30,7 @@ export function ArchitectureRoadmap() {
                 <p className="text-xs text-slate-400">{item.detail}</p>
               </div>
 
-              <StatusBadge tone={isInProgress ? 'active' : 'planned'} className="self-start sm:self-center">
+              <StatusBadge tone={isActiveOrDone ? 'active' : 'planned'} className="self-start sm:self-center">
                 {item.status}
               </StatusBadge>
             </li>

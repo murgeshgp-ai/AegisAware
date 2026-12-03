@@ -20,7 +20,7 @@ export function DashboardPage() {
   return (
     <AppShell
       pageTitle="Cybersecurity Operations Dashboard"
-      pageSubtitle="Phishing, Digital Arrest Scams, and Malicious Application Defense"
+      pageSubtitle="Phishing, Social Engineering & Scam Analysis, and Malicious Application Defense"
     >
       <div className="space-y-6">
         <ReadinessBanner
