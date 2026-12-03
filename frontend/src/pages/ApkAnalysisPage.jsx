@@ -119,7 +119,7 @@ export function ApkAnalysisPage() {
   return (
     <AppShell
       pageTitle="APK Security Analysis"
-      pageSubtitle="Non-executing static inspection for AndroidManifest.xml, dangerous permissions, hashes, and archive indicators"
+      pageSubtitle="Non-executing static inspection for AndroidManifest.xml, dangerous permissions, and hashes"
     >
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <div className="space-y-6 xl:col-span-8">

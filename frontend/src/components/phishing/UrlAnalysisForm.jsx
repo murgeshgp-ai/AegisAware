@@ -1,6 +1,6 @@
-import { AlertCircle, KeyRound, Loader2, Search } from 'lucide-react';
+import { AlertCircle, Link2, Loader2, Search } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { AuthGateBanner } from '../ui/AuthGateBanner';
 import { SectionCard } from '../ui/SectionCard';
 import { StatusBadge } from '../ui/StatusBadge';
 
@@ -59,83 +59,79 @@ export function UrlAnalysisForm({ user, onAnalyze, isAnalyzing, error }) {
 
   return (
     <SectionCard
-      title="Deep URL & Phishing Context Inspector"
-      subtitle="Server-side normalization, SSRF-guarded DNS & redirect tracing, and optional Gemini lure analysis."
-      action={<StatusBadge tone="active">Phase 3 · Backend Verified</StatusBadge>}
+      title="URL & Phishing Context Inspector"
+      subtitle="SSRF-guarded server normalization, DNS & HTTP redirect trace, and optional Gemini social-engineering explanation."
+      action={
+        <StatusBadge tone="active" dot>
+          Server Verified
+        </StatusBadge>
+      }
     >
       {!user ? (
-        <div className="space-y-4 rounded-lg border border-amber-500/25 bg-amber-500/5 p-4">
-          <div className="flex items-start gap-3">
-            <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
-            <div className="space-y-1.5">
-              <p className="text-sm font-medium text-slate-100">
-                Sign in required for server-side URL inspection &amp; scan history
-              </p>
-              <p className="text-xs leading-relaxed text-slate-300">
-                All backend URL scans and saved Firestore records are authenticated and isolated to
-                your account UID. Sign in via Email &amp; Password to use the Phishing &amp; URL Lab.
-              </p>
-            </div>
-          </div>
-          <Link
-            to="/profile"
-            className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2 text-xs font-medium text-slate-950 transition-colors hover:bg-cyan-400"
-          >
-            Go to Profile &amp; Sign In
-          </Link>
-        </div>
+        <AuthGateBanner
+          title="Sign in required for server-side URL inspection"
+          description="Backend URL inspection, SSRF protection, and Firestore scan history are authenticated per account UID. Sign in with Email & Password to use this tool."
+        />
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>
             <label
               htmlFor="phishing-url-input"
-              className="mb-1.5 block text-xs font-medium text-slate-300"
+              className="mb-1.5 block text-xs font-semibold text-[#252943]"
             >
-              Suspicious URL
+              Target URL
             </label>
-            <input
-              id="phishing-url-input"
-              type="text"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://example-verify-kyc.com/login"
-              className="w-full rounded-lg border border-slate-700/90 bg-[#070B14] px-3.5 py-2.5 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none sm:text-sm"
-            />
+            <div className="relative">
+              <Link2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777B91]" />
+              <input
+                id="phishing-url-input"
+                type="text"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="https://example-verify-kyc.com/login"
+                className="saas-input w-full rounded-xl py-3 pr-3.5 pl-10 font-mono text-xs sm:text-sm"
+              />
+            </div>
           </div>
 
           <div>
-            <label
-              htmlFor="phishing-context-input"
-              className="mb-1.5 block text-xs font-medium text-slate-300"
-            >
-              Optional Message / SMS / Email Context (for social engineering cue analysis)
-            </label>
+            <div className="mb-1.5 flex items-center justify-between">
+              <label
+                htmlFor="phishing-context-input"
+                className="block text-xs font-semibold text-[#252943]"
+              >
+                Accompanying Message Context <span className="font-normal text-[#777B91]">(Optional)</span>
+              </label>
+              <span className="font-mono text-[11px] text-[#777B91]">
+                {contextText.length} / 1500
+              </span>
+            </div>
             <textarea
               id="phishing-context-input"
               rows={3}
               maxLength={1500}
               value={contextText}
               onChange={(e) => setContextText(e.target.value)}
-              placeholder="Paste the accompanying SMS, WhatsApp message, or email text (optional, max 1500 characters)..."
-              className="w-full rounded-lg border border-slate-700/90 bg-[#070B14] px-3.5 py-2.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none sm:text-sm"
+              placeholder="Paste the accompanying SMS, WhatsApp text, or email snippet for social-engineering lure detection..."
+              className="saas-input w-full rounded-xl px-3.5 py-2.5 text-xs leading-relaxed sm:text-sm"
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[#5A5E75]">
               <input
                 type="checkbox"
                 checked={saveToHistory}
                 onChange={(e) => setSaveToHistory(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-700 bg-[#070B14] accent-cyan-500"
+                className="h-4 w-4 rounded border-[#DDE0EE] accent-[#6865D9]"
               />
-              Save scan report to my Firestore history
+              Save report to my Firestore history
             </label>
 
             <button
               type="submit"
               disabled={isAnalyzing}
-              className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#6865D9] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#5753C9] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isAnalyzing ? (
                 <>
@@ -151,14 +147,14 @@ export function UrlAnalysisForm({ user, onAnalyze, isAnalyzing, error }) {
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3 text-xs text-slate-400">
-            <span>Fill test example:</span>
+          <div className="flex flex-wrap items-center gap-2 border-t border-[#ECEEF7] pt-3.5 text-xs text-[#777B91]">
+            <span className="font-medium">Test cases:</span>
             {TEST_SAMPLES.map((sample) => (
               <button
                 key={sample.label}
                 type="button"
                 onClick={() => applySample(sample)}
-                className="rounded-md border border-slate-800 bg-[#090E1A] px-2.5 py-1 text-slate-300 transition-colors hover:border-cyan-500/40 hover:text-cyan-200"
+                className="rounded-lg border border-[#E6E8F2] bg-[#F9FAFD] px-2.5 py-1 text-xs font-medium text-[#5A5E75] transition-colors hover:border-[#6865D9]/40 hover:bg-[#F0F0FD] hover:text-[#4A47B5]"
               >
                 {sample.label}
               </button>
@@ -168,9 +164,9 @@ export function UrlAnalysisForm({ user, onAnalyze, isAnalyzing, error }) {
           {displayedError && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200"
+              className="flex items-start gap-2.5 rounded-xl border border-[#E88787]/65 bg-[#FDF0F0] p-3.5 text-xs text-[#992D2D]"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <p>{displayedError}</p>
             </div>
           )}

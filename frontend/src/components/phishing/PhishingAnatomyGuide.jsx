@@ -32,20 +32,24 @@ export function PhishingAnatomyGuide() {
   return (
     <SectionCard
       title="Phishing Link Anatomy Reference"
-      subtitle="Key deceptive URL structures evaluated by the AegisAware inspector."
-      action={<BookOpen className="h-4 w-4 text-cyan-400" />}
+      subtitle="Deceptive URL patterns inspected by the AegisAware parser."
+      action={
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EEF6FE] text-[#1E4D8C]">
+          <BookOpen className="h-4 w-4" />
+        </span>
+      }
     >
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
         {PHISHING_PATTERNS.map((pattern) => (
           <div
             key={pattern.name}
-            className="rounded-lg border border-slate-800 bg-[#090E1A] p-4"
+            className="rounded-xl border border-[#E6E8F2] bg-[#F9FAFD] p-4"
           >
-            <h3 className="text-xs font-semibold text-slate-100">{pattern.name}</h3>
-            <p className="mt-1.5 rounded bg-[#070B14] px-2.5 py-1.5 font-mono text-[11px] text-cyan-300 break-all">
+            <h3 className="text-xs font-semibold text-[#252943]">{pattern.name}</h3>
+            <p className="mt-2 rounded-lg border border-[#ECEEF7] bg-[#FFFFFF] px-3 py-1.5 font-mono text-[11px] font-medium text-[#4A47B5] break-all">
               {pattern.example}
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">{pattern.explanation}</p>
+            <p className="mt-2 text-xs leading-relaxed text-[#777B91]">{pattern.explanation}</p>
           </div>
         ))}
       </div>

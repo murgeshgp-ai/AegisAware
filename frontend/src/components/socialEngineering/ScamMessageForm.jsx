@@ -1,15 +1,24 @@
-import { AlertCircle, KeyRound, Loader2, ShieldAlert } from 'lucide-react';
+import {
+  AlertCircle,
+  Loader2,
+  Mail,
+  MessageCircle,
+  MessageSquare,
+  PhoneCall,
+  ShieldAlert,
+  Smartphone,
+} from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { AuthGateBanner } from '../ui/AuthGateBanner';
 import { SectionCard } from '../ui/SectionCard';
 import { StatusBadge } from '../ui/StatusBadge';
 
 const CHANNELS = [
-  { value: 'whatsapp', label: 'WhatsApp Message' },
-  { value: 'sms', label: 'SMS / Text Message' },
-  { value: 'email', label: 'Email' },
-  { value: 'call_transcript', label: 'Call / Video Transcript' },
-  { value: 'other', label: 'Other Message' },
+  { value: 'whatsapp', label: 'WhatsApp', Icon: MessageCircle },
+  { value: 'sms', label: 'SMS / Text', Icon: Smartphone },
+  { value: 'email', label: 'Email', Icon: Mail },
+  { value: 'call_transcript', label: 'Call / Video', Icon: PhoneCall },
+  { value: 'other', label: 'Other', Icon: MessageSquare },
 ];
 
 const TEST_EXAMPLES = [
@@ -73,86 +82,79 @@ export function ScamMessageForm({ user, onAnalyze, isAnalyzing, error }) {
   return (
     <SectionCard
       title="Social Engineering & Scam Message Analyzer"
-      subtitle="Inspect WhatsApp, SMS, email, or call transcripts for digital arrest coercion, fake authority impersonation, banking/OTP fraud, and manipulation tactics."
-      action={<StatusBadge tone="active">Phase 4 · Active</StatusBadge>}
+      subtitle="Evaluate WhatsApp messages, SMS alerts, emails, or call transcripts for digital arrest coercion, fake authority impersonation, and financial/OTP fraud."
+      action={
+        <StatusBadge tone="active" dot>
+          Live Analyzer
+        </StatusBadge>
+      }
     >
       {!user ? (
-        <div className="space-y-4 rounded-lg border border-amber-500/25 bg-amber-500/5 p-4">
-          <div className="flex items-start gap-3">
-            <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
-            <div className="space-y-1.5">
-              <p className="text-sm font-medium text-slate-100">
-                Sign in required for server-side scam analysis &amp; history
-              </p>
-              <p className="text-xs leading-relaxed text-slate-300">
-                Gemini-assisted analysis and saved Firestore history are authenticated and isolated
-                to your account UID. Sign in on the Profile page to analyze suspicious messages.
-              </p>
-            </div>
-          </div>
-          <Link
-            to="/profile"
-            className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2 text-xs font-medium text-slate-950 transition-colors hover:bg-cyan-400"
-          >
-            Go to Profile &amp; Sign In
-          </Link>
-        </div>
+        <AuthGateBanner
+          title="Sign in required for scam & social-engineering analysis"
+          description="Gemini contextual threat analysis and Firestore report history are authenticated per account UID. Sign in on the Profile page to analyze suspicious messages."
+        />
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="scam-channel-select"
-                className="mb-1.5 block text-xs font-medium text-slate-300"
-              >
-                Message Source / Channel
-              </label>
-              <select
-                id="scam-channel-select"
-                value={channel}
-                onChange={(e) => setChannel(e.target.value)}
-                className="w-full rounded-lg border border-slate-700/90 bg-[#070B14] px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
-              >
-                {CHANNELS.map((item) => (
-                  <option key={item.value} value={item.value}>
+        <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          <div>
+            <p className="mb-2 block text-xs font-semibold text-[#252943]">
+              Message Source / Channel
+            </p>
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Message channel">
+              {CHANNELS.map((item) => {
+                const Icon = item.Icon;
+                const active = channel === item.value;
+                return (
+                  <button
+                    key={item.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setChannel(item.value)}
+                    className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all duration-150 ${
+                      active
+                        ? 'border-[#6865D9] bg-[#F0F0FD] text-[#4A47B5] shadow-xs'
+                        : 'border-[#E6E8F2] bg-[#F9FAFD] text-[#5A5E75] hover:border-[#C7CBE0] hover:bg-[#FFFFFF] hover:text-[#252943]'
+                    }`}
+                  >
+                    <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#6865D9]' : 'text-[#777B91]'}`} />
                     {item.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="flex items-end justify-start sm:justify-end">
-              <span className="font-mono text-xs text-slate-400">
-                {messageText.length} / 4000 characters
-              </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           <div>
-            <label
-              htmlFor="scam-message-input"
-              className="mb-1.5 block text-xs font-medium text-slate-300"
-            >
-              Suspicious Message or Call Transcript
-            </label>
+            <div className="mb-1.5 flex items-center justify-between">
+              <label
+                htmlFor="scam-message-input"
+                className="block text-xs font-semibold text-[#252943]"
+              >
+                Suspicious Message or Call Transcript
+              </label>
+              <span className="font-mono text-[11px] text-[#777B91] tabular-nums">
+                {messageText.length} / 4000 characters
+              </span>
+            </div>
             <textarea
               id="scam-message-input"
-              rows={5}
+              rows={6}
               maxLength={4000}
               value={messageText}
               onChange={(e) => setMessageText(e.target.value)}
               placeholder="Paste the suspicious WhatsApp message, SMS, email, OTP request, or summary of a threatening video call..."
-              className="w-full rounded-lg border border-slate-700/90 bg-[#070B14] px-3.5 py-2.5 text-xs leading-relaxed text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none sm:text-sm"
+              className="saas-input w-full rounded-xl px-4 py-3 text-xs leading-relaxed sm:text-sm"
             />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[#5A5E75]">
               <input
                 type="checkbox"
                 checked={saveToHistory}
                 onChange={(e) => setSaveToHistory(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-700 bg-[#070B14] accent-cyan-500"
+                className="h-4 w-4 rounded border-[#DDE0EE] accent-[#6865D9]"
               />
               Save analysis report to my Firestore history
             </label>
@@ -160,7 +162,7 @@ export function ScamMessageForm({ user, onAnalyze, isAnalyzing, error }) {
             <button
               type="submit"
               disabled={isAnalyzing}
-              className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#6865D9] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#5753C9] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isAnalyzing ? (
                 <>
@@ -176,14 +178,14 @@ export function ScamMessageForm({ user, onAnalyze, isAnalyzing, error }) {
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3 text-xs text-slate-400">
-            <span>Test examples:</span>
+          <div className="flex flex-wrap items-center gap-2 border-t border-[#ECEEF7] pt-3.5 text-xs text-[#777B91]">
+            <span className="font-medium">Scenarios:</span>
             {TEST_EXAMPLES.map((example) => (
               <button
                 key={example.label}
                 type="button"
                 onClick={() => applyExample(example)}
-                className="rounded-md border border-slate-800 bg-[#090E1A] px-2.5 py-1 text-slate-300 transition-colors hover:border-cyan-500/40 hover:text-cyan-200"
+                className="rounded-lg border border-[#E6E8F2] bg-[#F9FAFD] px-2.5 py-1 text-xs font-medium text-[#5A5E75] transition-colors hover:border-[#6865D9]/40 hover:bg-[#F0F0FD] hover:text-[#4A47B5]"
               >
                 {example.label}
               </button>
@@ -193,9 +195,9 @@ export function ScamMessageForm({ user, onAnalyze, isAnalyzing, error }) {
           {displayedError && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200"
+              className="flex items-start gap-2.5 rounded-xl border border-[#E88787]/65 bg-[#FDF0F0] p-3.5 text-xs text-[#992D2D]"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <p>{displayedError}</p>
             </div>
           )}

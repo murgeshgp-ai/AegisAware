@@ -120,8 +120,8 @@ export function PhishingLabPage() {
 
   return (
     <AppShell
-      pageTitle="Phishing & Suspicious URL Lab"
-      pageSubtitle="Server-side SSRF-safe inspection, redirect tracing, and AI lure explanation"
+      pageTitle="Phishing & URL Lab"
+      pageSubtitle="SSRF-safe URL inspection, redirect tracing, and contextual lure analysis"
     >
       <div className="space-y-6">
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">

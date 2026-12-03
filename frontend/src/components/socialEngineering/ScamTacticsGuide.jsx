@@ -32,17 +32,21 @@ export function ScamTacticsGuide() {
   return (
     <SectionCard
       title="Common Social Engineering & Scam Patterns"
-      subtitle="Reference indicators used across digital arrest, authority impersonation, and financial fraud campaigns."
-      action={<BookOpen className="h-4 w-4 text-cyan-400" />}
+      subtitle="Reference indicators evaluated across digital arrest, impersonation, and financial fraud messages."
+      action={
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FDF0F0] text-[#992D2D]">
+          <BookOpen className="h-4 w-4" />
+        </span>
+      }
     >
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
         {SCAM_CATEGORIES.map((item) => (
-          <div key={item.title} className="rounded-lg border border-slate-800 bg-[#090E1A] p-4">
-            <h3 className="text-xs font-semibold text-slate-100">{item.title}</h3>
-            <p className="mt-1.5 rounded bg-[#070B14] px-2.5 py-1.5 font-mono text-[11px] text-cyan-300">
+          <div key={item.title} className="rounded-xl border border-[#E6E8F2] bg-[#F9FAFD] p-4">
+            <h3 className="text-xs font-semibold text-[#252943]">{item.title}</h3>
+            <p className="mt-2 rounded-lg border border-[#ECEEF7] bg-[#FFFFFF] px-3 py-1.5 font-mono text-[11px] font-medium text-[#4A47B5]">
               {item.pattern}
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">{item.explanation}</p>
+            <p className="mt-2 text-xs leading-relaxed text-[#777B91]">{item.explanation}</p>
           </div>
         ))}
       </div>
